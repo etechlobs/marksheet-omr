@@ -1,0 +1,6 @@
+{
+  "name": "MarkSheet OMR",
+  "description": "Automated MCQ bubble sheet and answer key grading platform with admin teacher-approval and class-subject isolation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

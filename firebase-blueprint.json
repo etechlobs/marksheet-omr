@@ -1,0 +1,321 @@
+{
+  "entities": {
+    "AdminProfile": {
+      "title": "AdminProfile",
+      "description": "Authorized administrator user profile granted admin console privileges.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "name", "email", "createdAt"]
+    },
+    "TeacherProfile": {
+      "title": "TeacherProfile",
+      "description": "Teacher account profile with Admin approval state and locked Class and Subject scope.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "assignedClass": {
+          "type": "string",
+          "enum": ["9th Class", "10th Class", "1st Year", "2nd Year"],
+          "maxLength": 30
+        },
+        "assignedSubject": {
+          "type": "string",
+          "enum": [
+            "Physics",
+            "Chemistry",
+            "Biology",
+            "Mathematics",
+            "Computer Science",
+            "English",
+            "Urdu",
+            "Islamiat",
+            "Pakistan Studies"
+          ],
+          "maxLength": 40
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected", "suspended"],
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "name",
+        "email",
+        "assignedClass",
+        "assignedSubject",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ExamRecord": {
+      "title": "ExamRecord",
+      "description": "Single-page MCQ Answer Key created by an approved teacher within their locked Class and Subject.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teacherId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teacherName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "assignedClass": {
+          "type": "string",
+          "enum": ["9th Class", "10th Class", "1st Year", "2nd Year"],
+          "maxLength": 30
+        },
+        "assignedSubject": {
+          "type": "string",
+          "enum": [
+            "Physics",
+            "Chemistry",
+            "Biology",
+            "Mathematics",
+            "Computer Science",
+            "English",
+            "Urdu",
+            "Islamiat",
+            "Pakistan Studies"
+          ],
+          "maxLength": 40
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "totalQuestions": {
+          "type": "integer"
+        },
+        "answerKeyImage": {
+          "type": "string",
+          "maxLength": 450000
+        },
+        "answerKey": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "teacherId",
+        "teacherName",
+        "assignedClass",
+        "assignedSubject",
+        "title",
+        "totalQuestions",
+        "answerKeyImage",
+        "answerKey",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudentResultRecord": {
+      "title": "StudentResultRecord",
+      "description": "Graded student MCQ bubble sheet row linked to an ExamRecord and owning teacher.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "examId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teacherId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "assignedClass": {
+          "type": "string",
+          "enum": ["9th Class", "10th Class", "1st Year", "2nd Year"],
+          "maxLength": 30
+        },
+        "assignedSubject": {
+          "type": "string",
+          "enum": [
+            "Physics",
+            "Chemistry",
+            "Biology",
+            "Mathematics",
+            "Computer Science",
+            "English",
+            "Urdu",
+            "Islamiat",
+            "Pakistan Studies"
+          ],
+          "maxLength": 40
+        },
+        "serialNumber": {
+          "type": "integer"
+        },
+        "studentName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "rollNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "totalQuestions": {
+          "type": "integer"
+        },
+        "attemptedCount": {
+          "type": "integer"
+        },
+        "unattemptedCount": {
+          "type": "integer"
+        },
+        "obtainedMarks": {
+          "type": "integer"
+        },
+        "correctCount": {
+          "type": "integer"
+        },
+        "wrongCount": {
+          "type": "integer"
+        },
+        "remarks": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "paperImage": {
+          "type": "string",
+          "maxLength": 450000
+        },
+        "detectedSubject": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "detectedClass": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "answers": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "examId",
+        "teacherId",
+        "assignedClass",
+        "assignedSubject",
+        "serialNumber",
+        "studentName",
+        "rollNumber",
+        "totalQuestions",
+        "attemptedCount",
+        "unattemptedCount",
+        "obtainedMarks",
+        "correctCount",
+        "wrongCount",
+        "remarks",
+        "paperImage",
+        "detectedSubject",
+        "detectedClass",
+        "answers",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminProfile" },
+      "description": "Admin accounts managed by bootstrapped primary admin."
+    },
+    "/teachers/{teacherId}": {
+      "schema": { "$ref": "#/entities/TeacherProfile" },
+      "description": "Teacher profiles with Admin approval status and strict Class & Subject lock."
+    },
+    "/exams/{examId}": {
+      "schema": { "$ref": "#/entities/ExamRecord" },
+      "description": "Saved MCQ Answer Keys owned by approved teachers."
+    },
+    "/results/{resultId}": {
+      "schema": { "$ref": "#/entities/StudentResultRecord" },
+      "description": "Graded student MCQ sheet records linked to an ExamRecord and teacher."
+    }
+  }
+}
