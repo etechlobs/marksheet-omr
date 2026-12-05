@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import { readFileSync } from 'node:fs';
 import fs from 'node:fs/promises';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import JSZip from 'jszip';
@@ -6,7 +7,7 @@ import path from 'node:path';
 import { createServer as createViteServer } from 'vite';
 import { getApp, getApps, initializeApp } from 'firebase-admin/app';
 import { getAuth as getAdminAuth } from 'firebase-admin/auth';
-import firebaseConfig from './firebase-applet-config.json' with { type: 'json' };
+
 import {
   ACADEMIC_CLASSES,
   ACADEMIC_SUBJECTS,
@@ -18,6 +19,10 @@ import {
   analyzeAnswerKeyImage,
   gradeStudentSheetImage,
 } from './server/omr.ts';
+
+const firebaseConfig = JSON.parse(
+  readFileSync(path.resolve(process.cwd(), 'firebase-applet-config.json'), 'utf-8')
+) as { projectId: string };
 
 interface FirebaseAuthenticatedRequest extends Request {
   firebaseUser?: {
